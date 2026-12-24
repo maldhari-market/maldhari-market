@@ -1,1 +1,62 @@
-
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maldhari Market</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f7f2;color:#222}
+header{background:#176b3a;color:white;padding:22px;text-align:center}
+header h1{margin:0}
+nav{background:#fff;padding:12px;text-align:center}
+nav a{margin:10px;color:#176b3a;text-decoration:none;font-weight:bold}
+main{padding:18px;max-width:650px;margin:auto}
+.box{background:white;padding:18px;border-radius:12px;margin:15px 0}
+input,textarea,button{width:100%;padding:12px;margin:7px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:7px}
+button{background:#176b3a;color:white;border:0;font-size:16px}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header>
+<h1>🐃 Maldhari Market</h1>
+<p>ભેંસ ખરીદો અને વેચો – સરળતાથી</p>
+</header>
+<nav>
+<a href="#home">હોમ</a>
+<a href="#sell">ભેંસ વેચો</a>
+<a href="#list">ભેંસ જુઓ</a>
+</nav>
+<main>
+<section class="box" id="home">
+<h2>માલધારી માર્કેટમાં આપનું સ્વાગત છે</h2>
+<p>તમારા ગામની ભેંસની ખરીદી અને વેચાણ માટેનું પ્લેટફોર્મ.</p>
+</section>
+<section class="box" id="sell">
+<h2>🐃 ભેંસ વેચવા માટે માહિતી भरो</h2>
+<form id="buffaloForm">
+<input id="name" placeholder="ભેંસનું નામ" required>
+<input id="breed" placeholder="ઓલાદ / જાત" required>
+<input id="age" type="number" placeholder="ઉંમર (વર્ષ)" required>
+<input id="milk" type="number" placeholder="દૂધ (લિટર પ્રતિ દિવસ)" required>
+<input id="price" type="number" placeholder="કિંમત (રૂપિયા)" required>
+<input id="village" placeholder="ગામનું નામ" required>
+<textarea id="description" placeholder="વધુ માહિતી"></textarea>
+<button type="submit">માહિતી મોકલો</button>
+</form>
+<p id="message"></p>
+</section>
+<section class="box" id="list">
+<h2>ભેંસની જાહેરાતો</h2>
+<p>હાલમાં કોઈ જાહેરાત ઉપલબ્ધ નથી.</p>
+</section>
+</main>
+<footer>© 2026 Maldhari Market</footer>
+<script>
+document.getElementById("buffaloForm").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("message").textContent="આભાર! જાહેરાત ફોર્મ તૈયાર છે. ડેટાબેઝ જોડ્યા પછી માહિતી સેવ થશે.";
+});
+</script>
+</body>
+</html>
