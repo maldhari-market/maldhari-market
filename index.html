@@ -46,7 +46,7 @@ button {
   padding: 14px;
   background: #176b38;
   color: white;
-  border: none;
+  border: 0;
   border-radius: 8px;
   font-size: 17px;
   cursor: pointer;
@@ -58,9 +58,15 @@ button:disabled { background: #888; }
   margin: 15px 0;
   border-radius: 10px;
 }
-.listing img {
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 10px 0;
+}
+.photos img {
   width: 100%;
-  max-height: 260px;
+  height: 150px;
   object-fit: cover;
   border-radius: 8px;
 }
@@ -77,71 +83,87 @@ button:disabled { background: #888; }
   font-weight: bold;
   text-align: center;
 }
+.note {
+  color: #555;
+  font-size: 14px;
+}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🐃 Maldhari Market</h1>
-<p>ભેંસ ખરીદો અને વેચો – સરળતાથી</p>
+  <h1>🐃 Maldhari Market</h1>
+  <p>ભેંસ ખરીદો અને વેચો – સરળતાથી</p>
 </header>
 
 <div class="container">
-<h2>માલધારી માર્કેટમાં આપનું સ્વાગત છે</h2>
-<p>તમારા ગામની ભેંસની ખરીદી અને વેચાણ માટેનું પ્લેટફોર્મ.</p>
+  <h2>માલધારી માર્કેટમાં આપનું સ્વાગત છે</h2>
+  <p>તમારા ગામની ભેંસની ખરીદી અને વેચાણ માટેનું પ્લેટફોર્મ.</p>
 
-<h2>🐃 ભેંસ વેચો</h2>
+  <h2>🐃 ભેંસ વેચો</h2>
 
-<form id="buffaloForm">
+  <form id="buffaloForm">
 
-<label>ભેંસનું નામ / ઓળખ</label>
-<input type="text" id="name" required>
+    <label>ભેંસનું નામ / ઓળખ</label>
+    <input type="text" id="name" required>
 
-<label>ભેંસની જાત</label>
-<select id="breed" required>
-<option value="">જાત પસંદ કરો</option>
-<option>જાફરાબાદી</option>
-<option>મુર્રાહ</option>
-<option>મહેસાણી</option>
-<option>સુરતી</option>
-<option>અન્ય</option>
-</select>
+    <label>ભેંસની જાત</label>
+    <select id="breed" required>
+      <option value="">જાત પસંદ કરો</option>
+      <option>જાફરાબાદી</option>
+      <option>મુર્રાહ</option>
+      <option>મહેસાણી</option>
+      <option>સુરતી</option>
+      <option>અન્ય</option>
+    </select>
 
-<label>ઉંમર (વર્ષ)</label>
-<input type="number" id="age" min="1" required>
+    <label>ઉંમર (વર્ષ)</label>
+    <input type="number" id="age" min="1" required>
 
-<label>દૂધ (લિટર પ્રતિ દિવસ)</label>
-<input type="number" id="milk" step="0.1" min="0" required>
+    <label>દૂધ (લિટર પ્રતિ દિવસ)</label>
+    <input type="number" id="milk" step="0.1" min="0" required>
 
-<label>કિંમત (રૂપિયા)</label>
-<input type="number" id="price" min="1" required>
+    <label>કિંમત (રૂપિયા)</label>
+    <input type="number" id="price" min="1" required>
 
-<label>ગામનું નામ</label>
-<input type="text" id="village" required>
+    <label>ગામનું નામ</label>
+    <input type="text" id="village" required>
 
-<label>મોબાઇલ નંબર</label>
-<input type="tel" id="phone" maxlength="10" required>
+    <label>મોબાઇલ નંબર</label>
+    <input type="tel" id="phone" maxlength="10"
+      pattern="[6-9][0-9]{9}" required>
 
-<label>ભેંસનો ફોટો પસંદ કરો</label>
-<input type="file" id="photo" accept="image/*" required>
+    <label>ભેંસના ફોટા પસંદ કરો (વધુમાં વધુ 4)</label>
+    <input type="file" id="photos" accept="image/*"
+      multiple required>
 
-<label>વધુ માહિતી</label>
-<textarea id="description" rows="3"></textarea>
+    <p class="note">
+      એક જાહેરાતમાં 1 થી 4 ફોટા પસંદ કરો.
+      દરેક ફોટો 20 MB સુધીનો હોવો જોઈએ.
+    </p>
 
-<button type="submit" id="submitBtn">જાહેરાત ઉમેરો</button>
-<div id="message"></div>
+    <label>વધુ માહિતી</label>
+    <textarea id="description" rows="3"></textarea>
 
-</form>
+    <button type="submit" id="submitBtn">
+      જાહેરાત ઉમેરો
+    </button>
+
+    <div id="message"></div>
+  </form>
 </div>
 
 <div class="container">
-<h2>🐃 વેચાણ માટેની ભેંસો</h2>
-<div id="list">લોડ થઈ રહ્યું છે...</div>
+  <h2>🐃 વેચાણ માટેની ભેંસો</h2>
+  <div id="list">લોડ થઈ રહ્યું છે...</div>
 </div>
 
 <script>
-const SUPABASE_URL = "https://hkngncthvoaotzzkteav.supabase.co";
-const SUPABASE_KEY = "sb_publishable_9hBuE8NvfzjIMUiG33yQ7A_ARNS-87C";
+const SUPABASE_URL =
+  "https://hkngncthvoaotzzkteav.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_9hBuE8NvfzjIMUiG33yQ7A_ARNS-87C";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -150,30 +172,37 @@ const db = window.supabase.createClient(
 
 const form = document.getElementById("buffaloForm");
 const message = document.getElementById("message");
-const list = document.getElementById("list");
 const submitBtn = document.getElementById("submitBtn");
 
-function safeText(value) {
-  const div = document.createElement("div");
-  div.textContent = value ?? "";
-  return div.innerHTML;
+function getPhotoUrls(value) {
+  if (!value) return [];
+
+  try {
+    const parsed = JSON.parse(value);
+    if (Array.isArray(parsed)) {
+      return parsed.filter(url => typeof url === "string");
+    }
+  } catch (error) {}
+
+  // જૂની એક ફોટાવાળી જાહેરાત માટે
+  return [value];
 }
 
 async function loadListings() {
+  const list = document.getElementById("list");
   list.textContent = "લોડ થઈ રહ્યું છે...";
 
   const { data, error } = await db
     .from("buffalo_listings")
-    .select("id,buffalo_name,breed,age,milk_per_day,price,village,phone,description,photo_url")
+    .select("*")
     .order("created_at", { ascending: false });
 
   if (error) {
-    list.textContent = "જાહેરાત લોડ થઈ શકી નથી.";
-    console.error(error);
+    list.textContent = "જાહેરાતો લોડ થઈ શકી નથી.";
     return;
   }
 
-  list.innerHTML = "";
+  list.replaceChildren();
 
   if (!data || data.length === 0) {
     list.textContent = "હજુ કોઈ જાહેરાત નથી.";
@@ -184,23 +213,45 @@ async function loadListings() {
     const card = document.createElement("div");
     card.className = "listing";
 
-    const name = safeText(item.buffalo_name);
-    const breed = safeText(item.breed);
-    const village = safeText(item.village);
-    const description = safeText(item.description);
-    const phone = String(item.phone || "").replace(/\D/g, "");
+    const title = document.createElement("h3");
+    title.textContent = "🐃 " + (item.buffalo_name || "");
+    card.appendChild(title);
 
-    card.innerHTML = `
-      ${item.photo_url ? `<img src="${safeText(item.photo_url)}" alt="ભેંસનો ફોટો">` : ""}
-      <h3>${name}</h3>
-      <p>જાત: ${breed}</p>
-      <p>ઉંમર: ${safeText(item.age)} વર્ષ</p>
-      <p>દૂધ: ${safeText(item.milk_per_day)} લિટર</p>
-      <p>કિંમત: ₹${safeText(item.price)}</p>
-      <p>ગામ: ${village}</p>
-      <p>${description}</p>
-      ${/^[0-9]{10}$/.test(phone) ? `<a class="phone" href="tel:${phone}">ફોન કરો</a>` : ""}
-    `;
+    const photosBox = document.createElement("div");
+    photosBox.className = "photos";
+
+    getPhotoUrls(item.photo_url).forEach(url => {
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = "ભેંસનો ફોટો";
+      img.loading = "lazy";
+      photosBox.appendChild(img);
+    });
+
+    card.appendChild(photosBox);
+
+    const details = [
+      "જાત: " + (item.breed || ""),
+      "ઉંમર: " + (item.age || "") + " વર્ષ",
+      "દૂધ: " + (item.milk_per_day || "") + " લિટર",
+      "કિંમત: ₹" + (item.price || ""),
+      "ગામ: " + (item.village || ""),
+      "વધુ માહિતી: " + (item.description || "")
+    ];
+
+    details.forEach(detail => {
+      const p = document.createElement("p");
+      p.textContent = detail;
+      card.appendChild(p);
+    });
+
+    if (item.phone) {
+      const phoneLink = document.createElement("a");
+      phoneLink.className = "phone";
+      phoneLink.href = "tel:" + item.phone;
+      phoneLink.textContent = "ફોન કરો";
+      card.appendChild(phoneLink);
+    }
 
     list.appendChild(card);
   });
@@ -209,82 +260,109 @@ async function loadListings() {
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const file = document.getElementById("photo").files[0];
+  const files = Array.from(
+    document.getElementById("photos").files
+  );
 
-  if (!file) {
-    message.textContent = "કૃપા કરીને ભેંસનો ફોટો પસંદ કરો.";
+  if (files.length < 1 || files.length > 4) {
+    message.textContent = "કૃપા કરીને 1 થી 4 ફોટા પસંદ કરો.";
     return;
   }
 
-  if (!file.type.startsWith("image/")) {
-    message.textContent = "માત્ર ફોટો પસંદ કરો.";
-    return;
-  }
+  const maxSize = 20 * 1024 * 1024;
 
-  if (file.size > 5 * 1024 * 1024) {
-    message.textContent = "ફોટો 5 MB કરતાં નાનો હોવો જોઈએ.";
-    return;
+  for (const file of files) {
+    if (!file.type.startsWith("image/")) {
+      message.textContent = "માત્ર ફોટા પસંદ કરો.";
+      return;
+    }
+
+    if (file.size > maxSize) {
+      message.textContent =
+        "દરેક ફોટો 20 MB અથવા તેનાથી નાનો હોવો જોઈએ.";
+      return;
+    }
   }
 
   const phone = document.getElementById("phone").value.trim();
 
   if (!/^[6-9][0-9]{9}$/.test(phone)) {
-    message.textContent = "યોગ્ય 10 અંકનો મોબાઇલ નંબર લખો.";
+    message.textContent = "યોગ્ય 10 અંકનો મોબાઇલ નંબર નાખો.";
     return;
   }
 
   submitBtn.disabled = true;
-  message.textContent = "ફોટો અપલોડ થઈ રહ્યો છે...";
+  message.textContent = "ફોટા અપલોડ થઈ રહ્યા છે...";
 
   try {
-    const extension = file.name.split(".").pop().toLowerCase();
-    const fileName = Date.now() + "-" +
-      Math.random().toString(36).slice(2) + "." + extension;
+    const photoUrls = [];
 
-    const { error: uploadError } = await db.storage
-      .from("buffalo-photos")
-      .upload(fileName, file, {
-        cacheControl: "3600",
-        upsert: false
-      });
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
 
-    if (uploadError) throw uploadError;
+      const extension =
+        file.name.split(".").pop().toLowerCase();
 
-    const { data: urlData } = db.storage
-      .from("buffalo-photos")
-      .getPublicUrl(fileName);
+      const fileName =
+        Date.now() + "-" + i + "-" +
+        Math.random().toString(36).slice(2) +
+        "." + extension;
 
-    const photoUrl = urlData.publicUrl;
+      const { error: uploadError } = await db.storage
+        .from("buffalo-photos")
+        .upload(fileName, file, {
+          cacheControl: "3600",
+          upsert: false
+        });
+
+      if (uploadError) {
+        throw uploadError;
+      }
+
+      const { data: publicData } = db.storage
+        .from("buffalo-photos")
+        .getPublicUrl(fileName);
+
+      photoUrls.push(publicData.publicUrl);
+    }
+
+    message.textContent = "જાહેરાત સેવ થઈ રહી છે...";
+
+    const listing = {
+      buffalo_name: document.getElementById("name").value.trim(),
+      breed: document.getElementById("breed").value,
+      age: Number(document.getElementById("age").value),
+      milk_per_day: Number(document.getElementById("milk").value),
+      price: Number(document.getElementById("price").value),
+      village: document.getElementById("village").value.trim(),
+      phone: phone,
+      description: document.getElementById("description").value.trim(),
+      photo_url: JSON.stringify(photoUrls)
+    };
 
     const { error: insertError } = await db
       .from("buffalo_listings")
-      .insert([{
-        buffalo_name: document.getElementById("name").value.trim(),
-        breed: document.getElementById("breed").value,
-        age: Number(document.getElementById("age").value),
-        milk_per_day: Number(document.getElementById("milk").value),
-        price: Number(document.getElementById("price").value),
-        village: document.getElementById("village").value.trim(),
-        phone: phone,
-        description: document.getElementById("description").value.trim(),
-        photo_url: photoUrl
-      }]);
+      .insert([listing]);
 
-    if (insertError) throw insertError;
+    if (insertError) {
+      throw insertError;
+    }
 
-    message.textContent = "જાહેરાત સફળતાપૂર્વક ઉમેરાઈ ગઈ!";
+    message.textContent = "જાહેરાત સફળતાપૂર્વક ઉમેરાઈ ગઈ! 🐃";
     form.reset();
     await loadListings();
 
   } catch (error) {
     console.error(error);
-    message.textContent = "ભૂલ આવી: " + error.message;
-  } finally {
-    submitBtn.disabled = false;
+    message.textContent =
+      "કંઈક ભૂલ થઈ. ફરી પ્રયત્ન કરો.";
   }
+
+  submitBtn.disabled = false;
 });
 
 loadListings();
 </script>
+
 </body>
 </html>
