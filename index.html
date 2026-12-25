@@ -363,7 +363,13 @@ form.addEventListener("submit", async function(event) {
 
 loadListings();
 </script>
-<button onclick="document.getElementById('loginBox').style.display='block'">
+<button oncl
+  <script>
+document.getElementById('loginBtn').onclick = function() {
+  document.getElementById('loginBox').style.display = 'block';
+};
+</script>
+  ick="document.getElementById('loginBox').style.display='block'">
   Login
 </button>
 
