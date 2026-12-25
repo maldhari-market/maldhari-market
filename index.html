@@ -364,19 +364,43 @@ form.addEventListener("submit", async function(event) {
 loadListings();
 </script>
 <style>
-#loginBtn {
+</script>
+
 <style>
 #loginBtn {
-  position: absolute;
-  top: 80px;
+  position: fixed;
+  top: 15px;
   left: 15px;
+  width: auto;
+  padding: 10px 20px;
   z-index: 1000;
+}
+
+#loginBox {
+  margin: 70px auto 20px;
+  max-width: 400px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
 }
 </style>
 
-<button id="loginBtn" onclick="document.getElementById('loginBox').style.display='block'">
+<button id="loginBtn"
+onclick="document.getElementById('loginBox').style.display='block'">
   Login
 </button>
+
+<div id="loginBox" style="display:none;">
+  <h3>માલધારી માર્કેટ Login</h3>
+  <input type="tel" placeholder="મોબાઇલ નંબર">
+  <p>હાલમાં Login સુવિધા તૈયાર થઈ રહી છે.</p>
+  <button onclick="document.getElementById('loginBox').style.display='none'">
+    બંધ કરો
+  </button>
+</div>
+
+</body>
+</html>
 
 <div id="loginBox" style="display:none; padding:15px;">
   <h3>માલધારી માર્કેટ Login</h3>
