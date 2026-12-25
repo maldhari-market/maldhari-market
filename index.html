@@ -276,89 +276,7 @@ form.addEventListener("submit", async function(event) {
       message.textContent = "માત્ર ફોટા પસંદ કરો.";
       return;
     }
-
-    if (file.size > maxSize) {
-      message.textContent =
-        "દરેક ફોટો 20 MB અથવા તેનાથી નાનો હોવો જોઈએ.";
-      return;
-    }
-  }
-
-  const phone = document.getElementById("phone").value.trim();
-
-  if (!/^[6-9][0-9]{9}$/.test(phone)) {
-    message.textContent = "યોગ્ય 10 અંકનો મોબાઇલ નંબર નાખો.";
-    return;
-  }
-
-  submitBtn.disabled = true;
-  message.textContent = "ફોટા અપલોડ થઈ રહ્યા છે...";
-
-  try {
-    const photoUrls = [];
-
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
-
-      const extension =
-        file.name.split(".").pop().toLowerCase();
-
-      const fileName =
-        Date.now() + "-" + i + "-" +
-        Math.random().toString(36).slice(2) +
-        "." + extension;
-
-      const { error: uploadError } = await db.storage
-        .from("buffalo-photos")
-        .upload(fileName, file, {
-          cacheControl: "3600",
-          upsert: false
-        });
-
-      if (uploadError) {
-        throw uploadError;
-      }
-
-      const { data: publicData } = db.storage
-        .from("buffalo-photos")
-        .getPublicUrl(fileName);
-
-      photoUrls.push(publicData.publicUrl);
-    }
-
-    message.textContent = "જાહેરાત સેવ થઈ રહી છે...";
-
-    const listing = {
-      buffalo_name: document.getElementById("name").value.trim(),
-      breed: document.getElementById("breed").value,
-      age: Number(document.getElementById("age").value),
-      milk_per_day: Number(document.getElementById("milk").value),
-      price: Number(document.getElementById("price").value),
-      village: document.getElementById("village").value.trim(),
-      phone: phone,
-      description: document.getElementById("description").value.trim(),
-      photo_url: JSON.stringify(photoUrls)
-    };
-
-    const { error: insertError } = await db
-      .from("buffalo_listings")
-      .insert([listing]);
-
-    if (insertError) {
-      throw insertError;
-    }
-
-    message.textContent = "જાહેરાત સફળતાપૂર્વક ઉમેરાઈ ગઈ! 🐃";
-    form.reset();
-    await loadListings();
-
-  } catch (error) {
-    console.error(error);
-    message.textContent =
-      "કંઈક ભૂલ થઈ. ફરી પ્રયત્ન કરો.";
-  }
-
-  submitBtn.disabled = false;
+l.disabled = false;
 });
 
 loadListings();
@@ -379,11 +297,11 @@ loadListings();
   max-width: 400px;
   background: white;
   padding: 20px;
-  border-radius: 10px;
+  border-radius: 10px; 
 }
 </style>
 
-<button type="button" id="loginBtn" onclick="document.getElementById('loginBox').style.display='block';">
+<button type="button" id="loginBtn" onclick="document.getElementById('loginBox').style.display='block'; this.style.display='none';">
   Login
 </button>
 
